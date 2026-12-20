@@ -191,6 +191,15 @@
   {
     "game": "tsw",
     "country": "🇬🇧 United Kingdom",
+    "name": "BR Class 158/8 TfW",
+    "status": "todo",
+    "dev": "All Aboard Studios",
+    "profile": null,
+    "manual": null
+  },
+  {
+    "game": "tsw",
+    "country": "🇬🇧 United Kingdom",
     "name": "BR Class 165",
     "status": "soon",
     "dev": "DTG",
@@ -524,6 +533,15 @@
   {
     "game": "tsw",
     "country": "🇩🇪 Germany",
+    "name": "DB BR 23",
+    "status": "todo",
+    "dev": "Old Earth Games",
+    "profile": null,
+    "manual": null
+  },
+  {
+    "game": "tsw",
+    "country": "🇩🇪 Germany",
     "name": "DB BR 101",
     "status": "done",
     "dev": "DTG",
@@ -592,6 +610,15 @@
     "dev": "DTG",
     "profile": "releases/tsw-br-140-dtg-thejag.tswprofile",
     "manual": "profiles/documentation/tsw-br-140-dtg-thejag.pdf"
+  },
+  {
+    "game": "tsw",
+    "country": "🇩🇪 Germany",
+    "name": "DB BR 140 (1970s)",
+    "status": "todo",
+    "dev": "Old Earth Games",
+    "profile": null,
+    "manual": null
   },
   {
     "game": "tsw",

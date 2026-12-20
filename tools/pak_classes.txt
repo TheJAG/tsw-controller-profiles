@@ -1,4 +1,4 @@
-# Rail vehicle blueprint classes per DLC pak (TSW 7, scanned 2026-10-10; add _C for rail_class_information). Newer paks (BirminghamCrewe, MedwayValleyLine, TadamiLine, DBBR147, NewJourneysSoutheasternHighspeed) need a whole-file grep without .uasset.
+# Rail vehicle blueprint classes per DLC pak (TSW 7, scanned 2026-10-10; add _C for rail_class_information). Newer paks (BirminghamCrewe, MedwayValleyLine, TadamiLine, DBBR147, NewJourneysSoutheasternHighspeed) need a whole-file grep without .uasset. BirminghamShrewsbury and Neckartalbahn added 2026-12-20 with tools/scan_paks.js.
 AiredaleWharfedaleLines	RVM_AWL_DB_Class66_
 AiredaleWharfedaleLines	RVM_AWL_HYA-B
 AiredaleWharfedaleLines	RVM_AWL_LNER_Class801_01_A_DPTS
@@ -1824,9 +1824,27 @@ ZwolleGroningen	RVM_ZGN_NS_SNG3_Cab_mBk
 BirminghamCrewe	RVM_LNWR_Class350-1_DM
 BirminghamCrewe	RVM_LNWR_Class350-2_DM
 BirminghamCrewe	RVM_LNWR_Class350-3_DM
+BirminghamShrewsbury	RVM_TFW_Class158_Base
+BirminghamShrewsbury	RVM_TFW_Class158_DMS
+BirminghamShrewsbury	RVM_TFW_Class158_DMSL
 MedwayValleyLineStroodTonbridge	RVM_MVL_SE_Class375-3_DMOS_A
 MedwayValleyLineStroodTonbridge	RVM_MVL_SE_Class375-6_DMCO_A
 TadamiLine	RVM_UWS_Kiha40
 DBBR147	RVM_SHB_DB_BR147-0
+Neckartalbahn	RVM_DBB_Gs_216
+Neckartalbahn	RVM_DBB_Kbs442
+Neckartalbahn	RVM_ELE_ABm_225
+Neckartalbahn	RVM_ELE_Bm_234
+Neckartalbahn	RVM_ELE_DBB_BR140
+Neckartalbahn	RVM_ELE_E_040
+Neckartalbahn	RVM_ELE_HeidelbergTram
+Neckartalbahn	RVM_ELE_LeichtbauKesselWagen
+Neckartalbahn	RVM_ELE_M_Wagen_Base
+Neckartalbahn	RVM_ELE_Ucs908
+Neckartalbahn	RVM_NEK_ABnb-703
+Neckartalbahn	RVM_NEK_Bnb-719
+Neckartalbahn	RVM_NEK_DBB_BR23
+Neckartalbahn	RVM_NEK_DBB_BR23_Tender
+Neckartalbahn	RVM_NEK_DBB_Bn_Base
 NewJourneysSoutheasternHighspeed	RVM_NJP_SE_Class375-9_DMOS_A
 NewJourneysSoutheasternHighspeed	RVM_NJP_RF_Class37-5aX

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-09T10:58:21Z",
+  "generated": "2026-12-20T06:41:14Z",
   "trains": [
     {
       "game": "tsw",
@@ -252,6 +252,18 @@
       "classes": ["RVM_Class158_SR_DMS_A_C", "RVM_Class158_SR_DMS_B_C", "RVM_LDN_EMT_Class158-2_DMS_A_C", "RVM_LDN_EMT_Class158-2_DMS_B_C"],
       "html": "profiles/documentation/tsw-class-158-dtg-thejag.html",
       "pdf": "profiles/documentation/tsw-class-158-dtg-thejag.pdf"
+    },
+    {
+      "game": "tsw",
+      "name": "BR Class 158/8 TfW",
+      "country": "united-kingdom",
+      "country_name": "United Kingdom",
+      "dev": "All Aboard Studios",
+      "status": "todo",
+      "slug": null,
+      "classes": [],
+      "html": null,
+      "pdf": null
     },
     {
       "game": "tsw",
@@ -699,6 +711,18 @@
     },
     {
       "game": "tsw",
+      "name": "DB BR 23",
+      "country": "germany",
+      "country_name": "Germany",
+      "dev": "Old Earth Games",
+      "status": "todo",
+      "slug": null,
+      "classes": [],
+      "html": null,
+      "pdf": null
+    },
+    {
+      "game": "tsw",
       "name": "DB BR 101",
       "country": "germany",
       "country_name": "Germany",
@@ -792,6 +816,18 @@
       "classes": ["RVM_SHB_DB_BR140_8_C"],
       "html": "profiles/documentation/tsw-br-140-dtg-thejag.html",
       "pdf": "profiles/documentation/tsw-br-140-dtg-thejag.pdf"
+    },
+    {
+      "game": "tsw",
+      "name": "DB BR 140 (1970s)",
+      "country": "germany",
+      "country_name": "Germany",
+      "dev": "Old Earth Games",
+      "status": "todo",
+      "slug": null,
+      "classes": [],
+      "html": null,
+      "pdf": null
     },
     {
       "game": "tsw",

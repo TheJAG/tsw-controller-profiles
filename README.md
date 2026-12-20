@@ -43,6 +43,7 @@ The following trains are / will be supported. Ticked :heavy_check_mark: means av
 `SOON 🟨` **BR Class 150** <sub>— DTG · [profile](releases/tsw-class-150-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-class-150-dtg-thejag.pdf)</sub>  
 `DONE ✅` **BR Class 153** <sub>— DTG · [profile](releases/tsw-class-153-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-class-153-dtg-thejag.pdf)</sub>  
 `SOON 🟨` **BR Class 158** <sub>— DTG · [profile](releases/tsw-class-158-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-class-158-dtg-thejag.pdf)</sub>  
+`TODO ◼️` **BR Class 158/8 TfW** <sub>— All Aboard Studios</sub>  
 `SOON 🟨` **BR Class 165** <sub>— DTG · [profile](releases/tsw-class-165-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-class-165-dtg-thejag.pdf)</sub>  
 `SOON 🟨` **BR Class 166** <sub>— DTG · [profile](releases/tsw-class-166-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-class-166-dtg-thejag.pdf)</sub>  
 `SOON 🟨` **BR Class 170** <sub>— DTG · [profile](releases/tsw-class-170-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-class-170-dtg-thejag.pdf)</sub>  
@@ -83,6 +84,7 @@ The following trains are / will be supported. Ticked :heavy_check_mark: means av
 **🇩🇪 Germany**
 
 `SOON 🟨` **DB Bpmmbdzf** <sub>— DTG · [profile](releases/tsw-bpmmbdzf-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-bpmmbdzf-dtg-thejag.pdf)</sub>  
+`TODO ◼️` **DB BR 23** <sub>— Old Earth Games</sub>  
 `DONE ✅` **DB BR 101** <sub>— DTG · [profile](releases/tsw-br-101-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-101-dtg-thejag.pdf)</sub>  
 `SOON 🟨` **DB BR 101 Expert** <sub>— Train Sim Germany · [profile](releases/tsw-br-101-expert-tsg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-101-expert-tsg-thejag.pdf)</sub>  
 `DONE ✅` **DB BR 103** <sub>— DTG · [profile](releases/tsw-br-103-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-103-dtg-thejag.pdf)</sub>  
@@ -91,6 +93,7 @@ The following trains are / will be supported. Ticked :heavy_check_mark: means av
 `SOON 🟨` **DB BR 112** <sub>— DTG · [profile](releases/tsw-br-112-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-112-dtg-thejag.pdf)</sub>  
 `SOON 🟨` **DB BR 114** <sub>— DTG · [profile](releases/tsw-br-114-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-114-dtg-thejag.pdf)</sub>  
 `SOON 🟨` **DB BR 140** <sub>— DTG · [profile](releases/tsw-br-140-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-140-dtg-thejag.pdf)</sub>  
+`TODO ◼️` **DB BR 140 (1970s)** <sub>— Old Earth Games</sub>  
 `SOON 🟨` **DB BR 143** <sub>— DTG · [profile](releases/tsw-br-143-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-143-dtg-thejag.pdf)</sub>  
 `SOON 🟨` **DB BR 145 Expert** <sub>— Train Sim Germany · [profile](releases/tsw-br-145-expert-tsg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-145-expert-tsg-thejag.pdf)</sub>  
 `SOON 🟨` **DB BR 146** <sub>— DTG · [profile](releases/tsw-br-146-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-146-dtg-thejag.pdf)</sub>  
