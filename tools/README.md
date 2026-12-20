@@ -1,6 +1,6 @@
 # Tools for building profiles and manuals
 
-Scripts used to create a new controller profile and its Quick Reference Manual. Run everything from the repo root (`C:\Users\TheJAG\AppData\Roaming\tswcontrollerapp\config`). Requirements: Node, the `py` Python launcher, `unzip` from Git Bash, Microsoft Word (for PDF export), and Train Sim World started with the `-HTTPAPI` Steam launch option.
+Scripts used to create a new controller profile and its Quick Reference Manual. Run everything from the repo root (`C:\Projects\tsw_controller_profiles`). Requirements: Node, the `py` Python launcher, `unzip` from Git Bash, Microsoft Word (for PDF export), and Train Sim World started with the `-HTTPAPI` Steam launch option.
 
 ## Pipeline per train (current, since 2026-10-10)
 
