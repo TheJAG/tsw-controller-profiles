@@ -93,7 +93,7 @@ The following trains are / will be supported. Ticked :heavy_check_mark: means av
 `SOON 🟨` **DB BR 112** <sub>— DTG · [profile](releases/tsw-br-112-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-112-dtg-thejag.pdf)</sub>  
 `SOON 🟨` **DB BR 114** <sub>— DTG · [profile](releases/tsw-br-114-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-114-dtg-thejag.pdf)</sub>  
 `SOON 🟨` **DB BR 140** <sub>— DTG · [profile](releases/tsw-br-140-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-140-dtg-thejag.pdf)</sub>  
-`TODO ◼️` **DB BR 140 (1970s)** <sub>— Old Earth Games</sub>  
+`SOON 🟨` **DB BR 140 (1970s)** <sub>— Old Earth Games · [profile](releases/tsw-br-140-1970s-oeg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-140-1970s-oeg-thejag.pdf)</sub>  
 `SOON 🟨` **DB BR 143** <sub>— DTG · [profile](releases/tsw-br-143-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-143-dtg-thejag.pdf)</sub>  
 `SOON 🟨` **DB BR 145 Expert** <sub>— Train Sim Germany · [profile](releases/tsw-br-145-expert-tsg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-145-expert-tsg-thejag.pdf)</sub>  
 `SOON 🟨` **DB BR 146** <sub>— DTG · [profile](releases/tsw-br-146-dtg-thejag.tswprofile) · [manual](profiles/documentation/tsw-br-146-dtg-thejag.pdf)</sub>  

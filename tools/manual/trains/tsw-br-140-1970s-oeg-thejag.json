@@ -1,0 +1,171 @@
+{
+  "name": "tsw-br-140-1970s-oeg-thejag",
+  "title": "BR 140 (1970s)",
+  "eyebrow": "Deutsche Bundesbahn · Old Earth Games · TCA Quadrant Airbus",
+  "profileName": "TSW | BR 140 (1970s) | OEG | TheJAG",
+  "developer": "Old Earth Games",
+  "route": "Neckartalbahn: Heidelberg – Neckarelz",
+  "colors": {
+    "navy": "#3a3d4d",
+    "blue": "#ec0016",
+    "red": "#ec0016",
+    "paper": "#f6f4f4"
+  },
+  "logos": [
+    {
+      "file": "../../assets/logo-db-grey.png",
+      "alt": "Deutsche Bundesbahn"
+    },
+    {
+      "file": "../../assets/logo-oeg-dbgrey.svg",
+      "alt": "Old Earth Games"
+    }
+  ],
+  "dlc": "store.steampowered.com/app/4714940",
+  "credit": "© TheJAG",
+  "cab": {
+    "file": "../../assets/br-140-1970s-cab.jpg",
+    "height": 196,
+    "position": "50% 50%"
+  },
+  "schematicHeight": 540,
+  "controls": {
+    "speedbrake": {
+      "name": "Richtungsschalter",
+      "notches": [
+        "Forward",
+        "Neutral",
+        "Off",
+        "Reverse"
+      ],
+      "start": 2
+    },
+    "leftThrottle": {
+      "name": "Fahrschalter (taps)",
+      "continuous": true,
+      "notches": [
+        "28",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "start": 9
+    },
+    "rightThrottle": {
+      "name": "Führerbremsventil",
+      "continuous": true,
+      "notches": [
+        "Filling impulse",
+        "Running",
+        "Neutral",
+        "Min. service",
+        null,
+        "Full service",
+        "Emergency"
+      ],
+      "start": 5
+    },
+    "flap": {
+      "name": "Zusatzbremse",
+      "continuous": true,
+      "notches": [
+        "Release",
+        "Hold",
+        null,
+        "Apply"
+      ],
+      "start": 1
+    },
+    "leftThrottleButton": {
+      "name": "Sand"
+    },
+    "rightThrottleButton": {
+      "name": "Whistle"
+    },
+    "gearLever": {
+      "name": "SiFa reset"
+    },
+    "autoBrk": {
+      "name": "Lights",
+      "positions": [
+        {
+          "short": "0",
+          "desc": "–"
+        },
+        {
+          "short": "BTV",
+          "desc": "Off"
+        },
+        {
+          "short": "LO",
+          "desc": "Front 3 half"
+        },
+        {
+          "short": "2",
+          "desc": "Front 3 full"
+        },
+        {
+          "short": "3",
+          "desc": "Front 3 + tail"
+        },
+        {
+          "short": "HI",
+          "desc": "Red (tail)"
+        }
+      ],
+      "start": 1
+    },
+    "eng1": {
+      "name": "Indusi Frei",
+      "start": true
+    },
+    "eng2": {
+      "name": "Indusi Wachsam",
+      "start": true
+    },
+    "leftAux": {
+      "name": "SiFa on / off"
+    },
+    "rightAux": {
+      "name": "Indusi on / off"
+    },
+    "modeSwitch": {
+      "name": "Wipers",
+      "left": "stop",
+      "right": "run"
+    },
+    "roundAux": {
+      "name": "Indusi Befehl"
+    },
+    "rudTrim": {
+      "name": "Doors L / R"
+    },
+    "parkBrk": {
+      "name": "Brake key + master key",
+      "flat": "out",
+      "up": "in"
+    }
+  },
+  "setup": [
+    "PARK BRK up: keys in (the brake valve is locked without its key)",
+    "Pantograph and Hauptschalter in the cab; a service loads with both on",
+    "SiFa and Indusi on (aux squares; both load off), Indusi mode in the cab",
+    "Lights to Front 3 full",
+    "Zusatzbremse at Hold, Führerbremsventil at Full service",
+    "Open doors (RUD TRIM)"
+  ],
+  "depart": [
+    "Close doors, check the signal and the Indusi",
+    "Richtungsschalter to Forward (only at tap 0; the wheel needs Forward)",
+    "Führerbremsventil to Running, Zusatzbremse to Release",
+    "Handwheel to tap 1 or 2 to pull away, then up a few taps at a time",
+    "SiFa: gear lever. Indusi: ENG switches (Wachsam, Frei)",
+    "Brake: handwheel back to 0, Führerbremsventil into the service zone"
+  ]
+}

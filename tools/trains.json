@@ -615,10 +615,10 @@
     "game": "tsw",
     "country": "🇩🇪 Germany",
     "name": "DB BR 140 (1970s)",
-    "status": "todo",
+    "status": "soon",
     "dev": "Old Earth Games",
-    "profile": null,
-    "manual": null
+    "profile": "releases/tsw-br-140-1970s-oeg-thejag.tswprofile",
+    "manual": "profiles/documentation/tsw-br-140-1970s-oeg-thejag.pdf"
   },
   {
     "game": "tsw",

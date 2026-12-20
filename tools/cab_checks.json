@@ -2648,6 +2648,57 @@
         }
       ]
     },
+    "tsw-br-140-1970s-oeg-thejag": {
+      "id": "db-br-140-1970s",
+      "name": "DB BR 140 (1970s)",
+      "dev": "Old Earth Games",
+      "country": "Germany",
+      "flag": "🇩🇪",
+      "classes": [
+        "RVM_ELE_DBB_BR140_C"
+      ],
+      "confidence": "medium",
+      "status": "soon",
+      "handoffLine": 238,
+      "checks": [
+        {
+          "id": "c1",
+          "text": "PARK BRK up: check the Führerbremsventil (right throttle) is free afterwards; it is locked while the brake key is out."
+        },
+        {
+          "id": "c2",
+          "text": "Right throttle from the far end: Filling impulse (springs back when you leave it), Running, Neutral, minimum service, then the service zone stepping through its notches, Full service on the FLX detent, Emergency nearest. Check the lever does not click or hunt when it rests in the service zone."
+        },
+        {
+          "id": "c3",
+          "text": "Left throttle handwheel with the Richtungsschalter in Forward: taps 1, 2, 3 on their own bands, then up to 28 pushed away; check the direction matches what you expect."
+        },
+        {
+          "id": "c4",
+          "text": "Speedbrake lever: Forward far, Neutral, Off, Reverse nearest; check the handwheel also turns in Reverse (not tested)."
+        },
+        {
+          "id": "c5",
+          "text": "Flap lever (Zusatzbremse): Release far, Hold, then the Apply zone; check the loco brake cylinder pressure rises and stays while the lever is held there."
+        },
+        {
+          "id": "c6",
+          "text": "Left throttle button sands on all axles and stops on release; right button sounds the whistle while held."
+        },
+        {
+          "id": "c7",
+          "text": "Aux squares switch SiFa and Indusi on (both load off); gear lever resets the SiFa; ENG 1 / ENG 2 give Indusi Frei / Wachsam, round aux Befehl."
+        },
+        {
+          "id": "c8",
+          "text": "AUTO BRK lights dial: Off / front 3 half / front 3 full / front 3 + rear tail lamp / red lamps at this end; mode switch runs and stops both wipers."
+        },
+        {
+          "id": "c9",
+          "text": "The profile is wired to the F cab only (this loco reports both cabs active): say if a service starts you in the B cab and the TCA then moves nothing."
+        }
+      ]
+    },
     "tsw-br-143-dtg-thejag": {
       "id": "db-br-143",
       "name": "DB BR 143",

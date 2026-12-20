@@ -1,0 +1,65 @@
+DB BR 140 (1970s), Old Earth Games, Neckartalbahn. Hand probes after the capture of 2026-12-20
+(service 7335 Heidelberg Hbf - Neckarelz, loco 140 490-4, F cab, stationary).
+
+== TrainBrake_F (IrregularLever) with BrakeKey_F (Lever) at 0 (Unlocked; it loads at 1 = Locked and the sweep saw one notch)
+   node tools/probe_lever.js "TrainBrake_F (IrregularLever)" --values ... (orchestrator, key locked again afterwards)
+current InputValue 0.27000001072883606 (what the game stores after the last set, e.g. by the TCA through the mod)
+set 0.1000 -> stored 0.100000 output 1 notch 1 
+set 0.2700 -> stored 0.270000 output 2 notch 2 
+set 0.3000 -> stored 0.270000 output 2 notch 2   <-- game changed the value
+set 0.3600 -> stored 0.410000 output 4 notch 3   <-- game changed the value
+set 0.4100 -> stored 0.410000 output 4 notch 3 
+set 0.4300 -> stored 0.430000 output 4.023255825042725 notch 3 
+set 0.4500 -> stored 0.450000 output 4.046511650085449 notch 3 
+set 0.4700 -> stored 0.470000 output 4.069767475128174 notch 3 
+set 0.4900 -> stored 0.490000 output 4.093023300170898 notch 3 
+set 0.5100 -> stored 0.490000 output 4.093023300170898 notch 3   <-- game changed the value
+set 0.5350 -> stored 0.535000 output 4.145349025726318 notch 4 
+set 0.5600 -> stored 0.580000 output 4.19767427444458 notch 5   <-- game changed the value
+set 0.5800 -> stored 0.580000 output 4.19767427444458 notch 5 
+set 0.6000 -> stored 0.620000 output 4.244185924530029 notch 6   <-- game changed the value
+set 0.6200 -> stored 0.620000 output 4.244185924530029 notch 6 
+set 0.6450 -> stored 0.620000 output 4.244185924530029 notch 6   <-- game changed the value
+set 0.6700 -> stored 0.670000 output 4.30232572555542 notch 7 
+set 0.6900 -> stored 0.710000 output 4.348837375640869 notch 8   <-- game changed the value
+set 0.7100 -> stored 0.710000 output 4.348837375640869 notch 8 
+set 0.7300 -> stored 0.710000 output 4.348837375640869 notch 8   <-- game changed the value
+set 0.7550 -> stored 0.755000 output 4.401162624359131 notch 9 
+set 0.7800 -> stored 0.800000 output 4.453488349914551 notch 10   <-- game changed the value
+set 0.8000 -> stored 0.800000 output 4.453488349914551 notch 10 
+set 0.8200 -> stored 0.840000 output 4.5 notch 11   <-- game changed the value
+set 0.8400 -> stored 0.840000 output 4.5 notch 11 
+set 0.8800 -> stored 0.840000 output 4.5 notch 11   <-- game changed the value
+set 0.9200 -> stored 1.000000 output 5 notch 12   <-- game changed the value
+set 1.0000 -> stored 1.000000 output 5 notch 12 
+set 0.8400 -> stored 0.840000 output 4.5 notch 11 
+set 0.6000 -> stored 0.800000 output 4.453488349914551 notch 10   <-- game changed the value
+set 0.4100 -> stored 0.410000 output 4 notch 3 
+set 0.2700 -> stored 0.270000 output 2 notch 2 
+set 0.1000 -> stored 0.100000 output 1 notch 1 
+set 0.0000 -> stored 0.100000 output 1 notch 1   <-- game changed the value
+restored 0.27000001072883606
+
+== From the capture agent report (probe_lever.js --values and tswapi sets)
+MasterSwitch_F (IrregularLever): Reverse 0 (out -1) / Off 0.33 (out -2, loaded) / Neutral 0.66 (out 0) / Forward 1 (out 1).
+  Sets <=0.1 store 0, 0.2..0.45 store 0.33, 0.55..0.75 store 0.66, >=0.9 store 1. Moves with MasterKeySwitch_F at 0 or 1.
+  Locked above Fahrstufe 0 (a set to Neutral at Stufe 1 is ignored).
+PowerController_F (SimpleLever, Throttle): plain handwheel, 29 positions stored k/28 with output k, one set goes anywhere
+  (0.07 -> 0.5 -> 1). Moves only with the reverser in Forward (ignored in Off; Reverse not tested). The game key A moves it
+  (HUD "Tap Changer 2"); powered, it drives Simulation PowerControllerPos and TapChanger, about 0.5 s per tap.
+PowerController_F (E94Controller): leftover of the BR 194 base, bInputEnabled false; held, it winds TertiaryValue 0..18 and
+  drives nothing.
+TrainBrake_F: Filling Impulse 0 holds only with Interacting and drops to 0.1; Lap (out 3) never stores.
+  A long move goes one gate per set: 1 -> 0.1 stored 0.84, 0.84 -> 0.1 stored 0.80.
+LocoBrakeValve_F: Release 0 (out -1) and Hold 0.5 (out 0) store from a plain set. Apply 0.5..1 (out 0..1) snaps back to 0.5;
+  it holds 0.75 / 1 only with Interacting plus re-sends and drops to Hold on release.
+Indusi_Acknowledge_F / Indusi_Release_F / Indusi_Override_F: springs, rest 0.5; held 0 or 1 gives output 1.
+Whistle_F (Lever): spring, rest 0, held 0..1 gives output 0..1.
+Sanders_F (IrregularLever): One Axle 0 / Off 0.5 / All Axles 1, latching. AntiSlipBrake_F: spring, rest 0.5.
+PantographSwitch_F: spring, rest 0.5. Held 0.25 = Raise (out 1), 0.76 = Lower (out -1), towards 1 = Lower + Sand (-2).
+  A plain set of 1 lowered the pantograph and neither an API Raise nor the P key brought it back (service restarted).
+MainCircuitBreaker_F: spring, rest 0.5. Held 0 = Set (out 1), 1 = Trip (out -1).
+MasterKeySwitch_F (Lever): Locked 0 / Unlocked 1, loads 0; no effect found.
+GetActiveCab: bFront true, bBack true. IS_GetActiveCab: "Node failed to return valid data".
+Loaded cold: BrakeKey_F 1, MasterKeySwitch_F 0, SifaIsolatingValve 1, SifaStorschalter_F 0, Sifa_StateSetter 0, Sifa_MCB 0,
+  Indusi_Schalter 0. Pantograph 2 up and the main breaker closed at load.
