@@ -1,6 +1,6 @@
 # TSW controller profiles (TheJAG)
 
-This folder is both the live config dir of the TSW Controller App (`C:\Games\Tools\tsw-controller-app.exe`, it reloads `profiles/*.json` on change) and the git repo published at github.com/TheJAG/tsw_controller_profiles. Controller: Thrustmaster TCA Quadrant Airbus. Every released train ships with four things: a working profile in `profiles/`, a release copy in `releases/`, an HTML + PDF manual in `profiles/documentation/`, and a `DONE ✅` line in `README.md`. Collection status and per-train notes: `HANDOFF.md`.
+This folder is both the live config dir of the TSW Controller App (`C:\Games\Tools\tsw-controller-app.exe`, it reloads `profiles/*.json` on change) and the git repo published at github.com/TheJAG/tsw-controller-profiles. Controller: Thrustmaster TCA Quadrant Airbus. Every released train ships with four things: a working profile in `profiles/`, a release copy in `releases/`, an HTML + PDF manual in `profiles/documentation/`, and a `DONE ✅` line in `README.md`. Collection status and per-train notes: `HANDOFF.md`.
 
 ## Reference files
 
@@ -11,7 +11,7 @@ This folder is both the live config dir of the TSW Controller App (`C:\Games\Too
 
 ## Recipe for a new train
 
-1. Confirm the API answers with the train loaded: `curl -H "DTGCommKey: <key>" http://127.0.0.1:31270/get/CurrentDrivableActor.ObjectClass` (key file: `C:\Users\m_jag\OneDrive\Documenten\My Games\TrainSimWorld7\Saved\Config\CommAPIKey.txt`).
+1. Confirm the API answers with the train loaded: `curl -H "DTGCommKey: <key>" http://127.0.0.1:31270/get/CurrentDrivableActor.ObjectClass` (key file: `C:\Users\TheJAG\Documents\My Games\TrainSimWorld7\Saved\Config\CommAPIKey.txt`).
 2. Capture: a subagent briefed with `tools/CAPTURE_AGENT.md` loads the train and runs `node tools/capture_train.js`, which dumps the controls, detects cab pairs and sweeps every lever into `tools/captures/<ObjectClass>.json` (committed). Vehicle class names (`RVM_..._C`) come from the capture's `objectClass` and from `tools/pak_classes.txt` (every `RVM_*` per DLC pak).
 3. Profile: `node tools/draft_profile.js tools/captures/<Class>.json --family <uk-unit|uk-dmu|de-unit|nl-unit> --name "Class 153" --dev dtg` writes the base `profiles/<game>-<train>-<dev>-thejag-<unixtime>.json`. Then copy the nearest relative in `tools/mk/` (see `tools/mk/README.md`; new scripts use `tools/mk/lib.js`), set the node names and bands from the capture, and run it: `node tools/mk/mk<train>.js profiles/<file>.json store.steampowered.com/app/<id>`. It writes the profile's controls and the manual data `tools/manual/trains/<slug>.json`.
 4. `node tools/build_release.js profiles/<file>.json` writes the release and runs `tools/check.js` on the profile; fix every error it prints.

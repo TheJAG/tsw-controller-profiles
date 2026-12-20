@@ -1,6 +1,6 @@
 const fs=require('fs');
 // TSW HTTP API client. Needs the game started with the -HTTPAPI launch option; the key file is written by the game.
-const keyPath=process.env.TSW_COMMAPIKEY||"C:/Users/m_jag/OneDrive/Documenten/My Games/TrainSimWorld7/Saved/Config/CommAPIKey.txt";
+const keyPath=process.env.TSW_COMMAPIKEY||"C:/Users/TheJAG/Documents/My Games/TrainSimWorld7/Saved/Config/CommAPIKey.txt";
 const key=fs.readFileSync(keyPath,'utf8').trim();
 const base=process.env.TSW_API_BASE||'http://127.0.0.1:31270';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
