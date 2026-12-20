@@ -51,5 +51,6 @@ The window closes after three seconds when all went well and stays open when the
 ## Notes
 
 - GitHub allows 60 unsigned requests an hour from one address; a run uses five.
+- A push takes about a minute to show up: GitHub answers with the previous commit until then. The run prints the commit it synced to.
 - The first `serve --lan` makes Windows Firewall ask once whether to allow TSW Route Guides on the network.
 - Tested on the VM against a scratch config folder (first sync, exact copy, calibration kept, unreachable repo) and with stand-in programs. Starting the real three programs is first tested on the gaming PC.
