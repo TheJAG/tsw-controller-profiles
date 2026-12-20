@@ -1,2 +1,3 @@
 tools/hooks/* text eol=lf
 tools/cab_checks.json text eol=lf
+launcher/*.cmd -text

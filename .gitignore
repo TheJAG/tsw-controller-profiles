@@ -1,3 +1,6 @@
 .idea/
 tools/dump.json
 img.png
+launcher/launcher-settings.json
+launcher/launcher.log
+launcher/removed-profiles/
