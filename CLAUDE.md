@@ -1,6 +1,6 @@
 # TSW controller profiles (TheJAG)
 
-This folder is both the live config dir of the TSW Controller App (`C:\Games\Tools\tsw-controller-app.exe`, it reloads `profiles/*.json` on change) and the git repo published at github.com/TheJAG/tsw-controller-profiles. Controller: Thrustmaster TCA Quadrant Airbus. Every released train ships with four things: a working profile in `profiles/`, a release copy in `releases/`, an HTML + PDF manual in `profiles/documentation/`, and a `DONE ✅` line in `README.md`. Collection status and per-train notes: `HANDOFF.md`.
+This folder is both the live config dir of the TSW Controller App (`C:\Games\TSW\tsw-controller-app\tsw-controller-app.exe`, it reloads `profiles/*.json` on change) and the git repo published at github.com/TheJAG/tsw-controller-profiles. Controller: Thrustmaster TCA Quadrant Airbus. Every released train ships with four things: a working profile in `profiles/`, a release copy in `releases/`, an HTML + PDF manual in `profiles/documentation/`, and a `DONE ✅` line in `README.md`. Collection status and per-train notes: `HANDOFF.md`.
 
 ## Reference files
 
