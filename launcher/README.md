@@ -26,7 +26,11 @@ Double-click `TSW-Launcher.cmd`. For a desktop icon: right-click it → Send to 
 3. **TSW Route Guides** with `serve --lan`, started unless it is running. When it is running without `serve` (the overlay), the launcher says so and leaves it.
 4. **Train Sim World** through Steam with `-HTTPAPI`, started unless it is running.
 
-The window closes after three seconds when all went well and stays open when there was a warning. `launcher.log` holds the last run.
+5. **The window stays open while you play.** Closing it (the X, Ctrl+C, or Enter in the window) asks the TSW Controller App to quit, with the same close request the X of its own window sends, never by force. Train Sim World is left running.
+
+TSW Route Guides is not asked to quit yet (`quitRouteGuidesOnClose` is `false`): a close request only removes its icon beside the clock and leaves it serving, so quit it from that icon. Set it to `true` once Route Guides quits on a close request.
+
+`launcher.log` holds the last run. With both `quit...OnClose` settings `false` the window closes by itself after three seconds, or waits for Enter when there was a warning.
 
 ## Settings
 
@@ -42,11 +46,13 @@ The window closes after three seconds when all went well and stays open when the
 | `steamAppId` | `4678800` | Train Sim World 7 |
 | `tswArgs` | `-HTTPAPI` | |
 | `tswProcess` | `TrainSimWorld` | the game's process name, to see that it is running |
+| `quitControllerAppOnClose` | `true` | closing the launcher window quits the TSW Controller App |
+| `quitRouteGuidesOnClose` | `false` | see above; a settings file from an earlier version gets both defaults |
 | `repo`, `branch` | `TheJAG/tsw-controller-profiles`, `main` | |
 
 ## Switches
 
-`TSW-Launcher.cmd -SyncOnly` syncs and starts nothing, `-NoSync` starts the programs without syncing, `-DryRun` shows what a run would do and changes nothing, `-NoPause` never waits for Enter.
+`TSW-Launcher.cmd -SyncOnly` syncs and starts nothing, `-NoSync` starts the programs without syncing, `-DryRun` shows what a run would do and changes nothing, `-NoPause` never waits: the window closes at once and quits nothing.
 
 ## Notes
 
@@ -54,3 +60,4 @@ The window closes after three seconds when all went well and stays open when the
 - A push takes about a minute to show up: GitHub answers with the previous commit until then. The run prints the commit it synced to.
 - The first `serve --lan` makes Windows Firewall ask once whether to allow TSW Route Guides on the network.
 - Tested on the VM against a scratch config folder (first sync, exact copy, calibration kept, unreachable repo) and with stand-in programs. Starting the real three programs is first tested on the gaming PC.
+- Closing the window was tested on the VM with the real TSW Controller App in a classic console window (the app quit within a second, also on Enter). Not tested in Windows Terminal, where closing the tab should send the same event.

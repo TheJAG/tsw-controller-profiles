@@ -12,9 +12,13 @@
 #   program.json           never touched
 # When GitHub cannot be reached the sync is skipped and the programs start with what is on the PC.
 #
+# After the programs are started the window stays open. Closing it (the X, Ctrl+C or Enter) asks the programs
+# named by the quit...OnClose settings to quit, with the same close request the X of their own window sends
+# (taskkill without /F), never by force. Train Sim World is left alone.
+#
 # Switches: -SyncOnly  sync, start nothing        -NoSync   start the programs without syncing
 #           -DryRun    show what would happen, change and start nothing
-#           -NoPause   do not wait for Enter after a run with warnings
+#           -NoPause   never wait: the window closes at once and quits nothing
 param([switch]$SyncOnly, [switch]$NoSync, [switch]$DryRun, [switch]$NoPause)
 
 $ErrorActionPreference = 'Stop'
@@ -45,7 +49,10 @@ $defaults = [ordered]@{
   steamAppId        = 4678800
   tswArgs           = '-HTTPAPI'
   tswProcess        = 'TrainSimWorld'
-  repo              = 'TheJAG/tsw-controller-profiles'
+  quitControllerAppOnClose = $true
+  # false until TSW Route Guides quits on a close request: today that only removes its icon and it serves on
+  quitRouteGuidesOnClose   = $false
+  repo            = 'TheJAG/tsw-controller-profiles'
   branch            = 'main'
 }
 $s = @{}
@@ -199,6 +206,56 @@ if (-not $SyncOnly) {
       else { try { Start-Process "steam://rungameid/$($s.steamAppId)"; Say '  Train Sim World started through the steam:// link (Steam not found in the registry).' } catch { Warn "Train Sim World did not start: $($_.Exception.Message)" } }
     }
   }
+}
+
+# ---- stay open; closing the window quits the helper programs ----
+$quitFiles = @()
+if ($s.quitControllerAppOnClose -eq $true) { $quitFiles += [IO.Path]::GetFileName([string]$s.controllerApp) }
+if ($s.quitRouteGuidesOnClose -eq $true) { $quitFiles += [IO.Path]::GetFileName([string]$s.routeGuides) }
+if ($quitFiles.Count -and -not $SyncOnly -and -not $DryRun -and -not $NoPause) {
+  $taskkill = Join-Path $env:SystemRoot 'System32\taskkill.exe'
+  $killArgs = ($quitFiles | ForEach-Object { '/IM "' + $_ + '"' }) -join ' '
+  $names = ($quitFiles | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($_) }) -join ' and '
+  # Windows gives a console program about five seconds when its window is closed. PowerShell cannot run script
+  # code at that moment, so a few lines of C# take the close event and send the close request.
+  $armed = $false
+  try {
+    Add-Type -TypeDefinition @'
+using System;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Threading;
+public static class TswLauncherWindow {
+  private delegate bool Handler(int ctrlType);
+  [DllImport("kernel32.dll")] private static extern bool SetConsoleCtrlHandler(Handler handler, bool add);
+  private static Handler keep; private static string exe; private static string args; private static int done;
+  public static bool Watch(string taskkillExe, string taskkillArgs) {
+    exe = taskkillExe; args = taskkillArgs; keep = new Handler(OnControl);
+    return SetConsoleCtrlHandler(keep, true);
+  }
+  // any way the console ends: Ctrl+C, Ctrl+Break, the window closed, logoff, shutdown
+  private static bool OnControl(int ctrlType) { Quit(); return false; }
+  public static void Quit() {
+    if (Interlocked.Exchange(ref done, 1) == 1) return;
+    try {
+      ProcessStartInfo i = new ProcessStartInfo(exe, args);
+      i.UseShellExecute = false; i.CreateNoWindow = true;
+      using (Process p = Process.Start(i)) { p.WaitForExit(3000); }
+    } catch (Exception) { }
+  }
+}
+'@
+    $armed = [TswLauncherWindow]::Watch($taskkill, $killArgs)
+  } catch { Warn "Closing this window will not quit $names ($($_.Exception.Message)). Press Enter here instead." }
+  Write-Log '' $null
+  if ($script:warnings) { Write-Log "$($script:warnings) warning(s) above. Log: $logPath" 'Yellow' }
+  Write-Log "Leave this window open while you play. Closing it, or pressing Enter here, quits $names." 'Green'
+  try { [void](Read-Host) } catch {}
+  if ($armed) { [TswLauncherWindow]::Quit() }
+  else { try { Start-Process -FilePath $taskkill -ArgumentList $killArgs -WindowStyle Hidden -Wait } catch {} }
+  Write-Log "Asked $names to quit." $null
+  if ($script:warnings) { exit 1 }
+  exit 0
 }
 
 Write-Log '' $null
