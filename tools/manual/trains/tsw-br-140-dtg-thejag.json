@@ -48,9 +48,13 @@
         null,
         null,
         null,
+        null,
+        "3",
+        "2",
+        "1",
         "0"
       ],
-      "start": 5
+      "start": 9
     },
     "rightThrottle": {
       "name": "Führerbremsventil",
@@ -160,7 +164,7 @@
     "Check the signal and PZB",
     "Richtungsschalter to Forward",
     "Führerbremsventil to Running, release the Zusatzbremse",
-    "Turn the handwheel up a few taps at a time, watch the traction current",
+    "Handwheel to tap 1 or 2 to pull away, then up a few taps at a time, watch the traction current",
     "Acknowledge SiFa with the gear lever, PZB with the ENG switches",
     "Brake: Führerbremsventil towards 7 in steps"
   ]

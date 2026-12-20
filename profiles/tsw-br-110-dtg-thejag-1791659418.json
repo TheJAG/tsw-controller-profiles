@@ -36,7 +36,7 @@
     },
     {
       "name": "LeftThrottle",
-      "description": "Nockenfahrschalter handwheel, 29 taps (0..28): sent continuously, the game snaps to k/28 itself; more taps = push away (inverted)",
+      "description": "Nockenfahrschalter handwheel, 29 taps (0..28, stored k/28), more taps = push away (inverted). Taps 0..3 have their own wide bands so a departure in tap 1 or 2 is easy to select (the BR 103 layout, a rule for every such wheel since 2026-12-20): 0 at raw 1 ±0.045, 1 at 0.905 ±0.03, 2 at 0.84 ±0.03 (FLX detent), 3 at 0.775 ±0.03; taps 3..28 continuous from raw 0.72 to 0.02 (the game snaps to k/28 itself), 28 at 0 ±0.02",
       "assignments": [
         {
           "type": "direct_control",
@@ -44,7 +44,42 @@
           "input_value": {
             "min": 0,
             "max": 1,
-            "invert": true
+            "steps": [
+              0,
+              0.0358,
+              0.0715,
+              0.1072,
+              null,
+              1
+            ],
+            "invert": true,
+            "step_thresholds": [
+              {
+                "threshold": 1,
+                "threshold_tolerance": 0.045
+              },
+              {
+                "threshold": 0.905,
+                "threshold_tolerance": 0.03
+              },
+              {
+                "threshold": 0.84,
+                "threshold_tolerance": 0.03
+              },
+              {
+                "threshold": 0.775,
+                "threshold_tolerance": 0.03
+              },
+              {
+                "threshold": 0.72,
+                "threshold_end": 0.02,
+                "threshold_tolerance": 0
+              },
+              {
+                "threshold": 0,
+                "threshold_tolerance": 0.02
+              }
+            ]
           }
         }
       ]
