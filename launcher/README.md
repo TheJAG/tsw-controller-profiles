@@ -26,9 +26,9 @@ Double-click `TSW-Launcher.cmd`. For a desktop icon: right-click it → Send to 
 3. **TSW Route Guides** with `serve --lan`, started unless it is running. When it is running without `serve` (the overlay), the launcher says so and leaves it.
 4. **Train Sim World** through Steam with `-HTTPAPI`, started unless it is running.
 
-5. **The window stays open while you play.** Closing it (the X, Ctrl+C, or Enter in the window) asks the TSW Controller App to quit, with the same close request the X of its own window sends, never by force. Train Sim World is left running.
+5. **The window stays open while you play.** Closing it (the X, Ctrl+C, or Enter in the window) asks the TSW Controller App and TSW Route Guides to quit, with the same close request the X of their own window sends, never by force. Train Sim World is left running.
 
-TSW Route Guides is not asked to quit yet (`quitRouteGuidesOnClose` is `false`): a close request only removes its icon beside the clock and leaves it serving, so quit it from that icon. Set it to `true` once Route Guides quits on a close request.
+Quitting TSW Route Guides this way (`quitRouteGuidesOnClose`) needs a Route Guides release that treats a close request as Quit. An older release only loses its icon beside the clock and keeps serving, and then has to be ended from Task Manager; with such a release, set `quitRouteGuidesOnClose` to `false` and quit Route Guides from its icon.
 
 `launcher.log` holds the last run. With both `quit...OnClose` settings `false` the window closes by itself after three seconds, or waits for Enter when there was a warning.
 
@@ -47,7 +47,7 @@ TSW Route Guides is not asked to quit yet (`quitRouteGuidesOnClose` is `false`):
 | `tswArgs` | `-HTTPAPI` | |
 | `tswProcess` | `TrainSimWorld` | the game's process name, to see that it is running |
 | `quitControllerAppOnClose` | `true` | closing the launcher window quits the TSW Controller App |
-| `quitRouteGuidesOnClose` | `false` | see above; a settings file from an earlier version gets both defaults |
+| `quitRouteGuidesOnClose` | `true` | closing the launcher window quits TSW Route Guides, see above; a settings file from an earlier version gets both defaults |
 | `repo`, `branch` | `TheJAG/tsw-controller-profiles`, `main` | |
 
 ## Switches

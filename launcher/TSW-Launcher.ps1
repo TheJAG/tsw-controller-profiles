@@ -50,8 +50,8 @@ $defaults = [ordered]@{
   tswArgs           = '-HTTPAPI'
   tswProcess        = 'TrainSimWorld'
   quitControllerAppOnClose = $true
-  # false until TSW Route Guides quits on a close request: today that only removes its icon and it serves on
-  quitRouteGuidesOnClose   = $false
+  # needs a TSW Route Guides release that quits on a close request: an older one only loses its icon and serves on
+  quitRouteGuidesOnClose   = $true
   repo            = 'TheJAG/tsw-controller-profiles'
   branch            = 'main'
 }
