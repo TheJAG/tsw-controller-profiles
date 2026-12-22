@@ -22,6 +22,6 @@ This folder, `C:\Projects\tsw_controller_profiles`, is the git repo published at
 ## Working rules (user decisions, 2026-10-10)
 
 - Always commit and push after changing code, profiles, manuals or tooling, without waiting to be asked. Commit messages read "Added and released X from <route>". The pre-commit hook runs `tools/check.js` on staged trains; in a fresh clone enable it with `git config core.hooksPath tools/hooks`.
-- Use Opus 5.5 subagents (`model: "opus"`) for delegable work (pak scans, research, drafting data files); Fable orchestrates and reviews: it plans, checks the subagents' results and does the final edits.
+- Use Opus 5.6 subagents (`model: "opus"`) for delegable work (pak scans, research, drafting data files); Fable orchestrates and reviews: it plans, checks the subagents' results and does the final edits.
 - The in-game work per train (menus, a midday service, desk photo, `capture_train.js`) goes to one capture subagent at a time (one game, one screen), briefed with the template at the end of `tools/CAPTURE_AGENT.md`; the standing rules live in that file, so the brief carries only the train's own facts. Fable steps in only when a capture comes back with locked levers the subagent could not explain.
 - Write any script longer than five lines to the scratchpad with the Write tool and run it by path; inline `node -e` and heredocs lose backslashes and backticks.
