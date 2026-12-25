@@ -130,10 +130,19 @@ function checkProfile(file) {
       const users = loadCabUse()[path.basename(f)] || [];
       if (users.length > 1) err('cab photo ' + path.basename(f) + ' is shared by ' + users.join(', ') + ' (copied from another train?)');
     }
-    if (k === 'diagram' && !d.diagram.fit) {
+    // the drawing's width matters only on the older page (no desk photo); the masthead page fits a drawing into its band
+    if (k === 'diagram' && !d.cab && !d.diagram.fit) {
       const s = imageSize(f), h = d.diagram.height || 48;
       if (s && s.w * h / s.h > PAGE_W) err('diagram is ' + Math.round(s.w * h / s.h) + ' px wide at ' + h + ' px tall (limit ' + PAGE_W + '); set diagram.fit to "clip" or "width"');
     }
+  }
+  // side view of the masthead page: the game-model render cut by tools/side_view.py. A warning, not an error: a new
+  // train may not have a render yet, and the page then shows the data file's drawing, or no train at all.
+  if (d.cab) {
+    const table = JSON.parse(fs.readFileSync(rel('tools/manual/side_views.json'), 'utf8'));
+    const index = fs.existsSync(rel('tools/assets/renders/renders.json')) ? JSON.parse(fs.readFileSync(rel('tools/assets/renders/renders.json'), 'utf8')) : {};
+    if (!table[slug]) warn('no side view: add ' + slug + ' to tools/manual/side_views.json and run python tools/side_view.py ' + slug);
+    else if (!index[slug] || !fs.existsSync(rel('tools/assets/renders/' + slug + '.jpg'))) err('side view not made: run python tools/side_view.py ' + slug);
   }
   const pdf = rel('profiles/documentation/' + slug + '.pdf');
   if (fs.existsSync(pdf)) {

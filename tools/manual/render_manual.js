@@ -2,6 +2,10 @@
 // Usage (from repo root): node tools/manual/render_manual.js tools/manual/trains/<train>.json [outdir]
 // Produces <outdir>/<name>.html (self-contained) and <outdir>/<name>.pdf printed with headless Chrome/Edge.
 // Default outdir: profiles/documentation
+// Page 1 (user's pick of 2026-12-25): the desk photo is a full-bleed masthead behind a white title, dark only in the
+// top-left corner; the schematic and the two checklists follow; the train stands on a rail at the bottom as the
+// game-model side view that tools/side_view.py cut (tools/assets/renders/<name>.jpg); the footer holds the store link
+// and the copyright. A manual without a desk photo keeps the older page (title on paper, controller picture, drawing).
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 
 const dataPath = process.argv[2];
@@ -34,6 +38,12 @@ const badge = status === 'done'
   : status === 'soon'
   ? '<span class="badge qa"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="3" y="2.5" width="10" height="12" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5.5" y="1" width="5" height="3" rx="1" fill="currentColor"/><path d="M5.5 8h5M5.5 11h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>QA pending</span>'
   : '';
+// Side view at the bottom of page 1: mode 'whole' (a locomotive, shown complete and centred) or 'front' (a unit, running
+// off the right edge), size in stored px = twice the page px. No entry: the drawing of the data file stands in, if any.
+const rendersDir = path.join(repoRoot, 'tools', 'assets', 'renders');
+const rendersIndex = fs.existsSync(path.join(rendersDir, 'renders.json')) ? JSON.parse(fs.readFileSync(path.join(rendersDir, 'renders.json'), 'utf8')) : {};
+const side = rendersIndex[D.name] && fs.existsSync(path.join(rendersDir, D.name + '.jpg')) ? rendersIndex[D.name] : null;
+const drawing = D.diagram && !(D.cab && side) ? D.diagram : null;   // the drawing is used only where no render stands in for it
 
 /* ---------- SVG helpers ---------- */
 const tx = (x, y, s, cls = 'lbl', anchor = 'middle') => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${esc(s)}</text>`;
@@ -130,6 +140,51 @@ ${notes}
 }
 const logos = (D.logos || []).map(l => `<img class="logo" src="${dataUri(l.file)}" alt="${esc(l.alt || '')}" style="${l.invertToNavy ? 'filter:invert(1) brightness(.25) sepia(1) hue-rotate(190deg) saturate(3)' : ''}">`).join('');
 
+/* ---------- page 1 ---------- */
+const listsHtml = `<div><h2>${esc((D.lists && D.lists.setupTitle) || 'Cab setup')}</h2><ul>${li(D.setup)}</ul></div>
+  <div><h2>${esc((D.lists && D.lists.departTitle) || 'Cleared to depart')}</h2><ul>${li(D.depart)}</ul></div>`;
+// The masthead page. The page is a column: the train band has a fixed height and the schematic gives up whatever the
+// checklists need, so long checklists make the schematic smaller instead of running into the train.
+function heroSheet() {
+  let train = '';
+  if (side) {
+    const h = side.h / 2;
+    train = `<div class="train" style="flex-basis:${Math.ceil(h) + 6}px"><img class="${side.mode}" src="${dataUri(path.join(rendersDir, D.name + '.jpg'))}" alt="${esc(D.title)} side view" style="height:${h}px"></div>`;
+  } else if (drawing) {
+    train = `<div class="train" style="flex-basis:110px"><img class="whole" id="diag" src="${dataUri(drawing.file)}" alt="${esc(D.title)} side view" style="max-height:100px;max-width:722px"></div>`;
+  }
+  return `<div class="sheet hero">
+<div class="mast"><img class="photo" src="${dataUri(D.cab.file)}" alt="${esc(D.title)} driver's desk"><img src="${dataUri(path.join(repoRoot, 'tools', 'assets', 'masthead-scrim.png'))}" alt=""></div>
+<div class="head"><div><div class="sub">${badge}${esc(D.eyebrow || '')}</div><h1>${esc(D.title)}</h1></div><div style="display:flex;gap:14px">${logos}</div></div>
+<div class="schem">${schematic()}</div>
+<div class="lists two">
+  ${listsHtml}
+</div>
+${train}
+<div class="foot"><span>${esc(D.dlc || '')}</span><span>${esc(D.credit || '')}</span></div>
+</div>`;
+}
+// The older page, for a manual that has no desk photo yet: title on the paper, controller picture beside the checklists,
+// the drawing at the bottom.
+function plainSheet() {
+  return `<div class="sheet${drawing ? '' : ' nodiag'}">
+<div class="head"><div><div class="sub">${badge}${esc(D.eyebrow || '')}</div><h1>${esc(D.title)}</h1></div><div style="display:flex;gap:14px">${logos}</div></div>
+<div class="schem">${schematic()}</div>
+<div class="lists">
+  ${listsHtml}
+  <div><h2>Controller</h2><div class="hwrow"><img src="${quadrant}" alt="Thrustmaster TCA Quadrant Airbus"><div class="hwtxt">${(D.controllerNotes || ['Thrustmaster TCA Quadrant Airbus Edition.', 'Profile: ' + (D.profileName || ''), 'Game: ' + [D.developer, D.title, D.route].filter(Boolean).join(', ')]).map(esc).join('<br>')}</div></div></div>
+</div>
+${drawing ? `<div class="diagram"><img id="diag" src="${dataUri(drawing.file)}" alt="${esc(D.title)} side view"></div>` : ''}
+<div class="foot"><span>${esc(drawing && drawing.source || '')}</span><span>${esc(D.dlc || '')}</span><span>${esc(D.credit || '')}</span></div>
+</div>`;
+}
+// soft shadow behind the white title, the line above it and the logos: plain CSS, drawn by every PDF reader tried
+// (PDFium, MuPDF, the Windows reader). The dark corner is a picture, not a CSS gradient: the Windows reader leaves a
+// gradient with transparency out.
+const SH = 'rgba(14,16,22,';
+const TEXT_SHADOW = `0 0 2px ${SH}1),0 0 2px ${SH}1),0 0 5px ${SH}.95),0 0 9px ${SH}.75)`;
+const LOGO_SHADOW = `drop-shadow(0 0 1.5px ${SH}1)) drop-shadow(0 0 3px ${SH}.9)) drop-shadow(0 0 6px ${SH}.7))`;
+
 const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(D.title)} · TCA quick reference</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -170,25 +225,34 @@ ul { margin: 0; padding-left: 16px; }
 .schem .ghost { fill: none; stroke: var(--navy); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .schem .pivot { fill: #fff; stroke: var(--navy); stroke-width: 1.5; }
 .lists { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 20px; padding: 6px 36px 0; }
-/* with a cab band the schematic is shorter: push the checklists and the band down so they do not crowd the schematic */
-.sheet.withcab .lists { padding-top: 22px; }
-.sheet.withcab .cab { padding-top: 10px; }
-/* no side view: the checklists and the cab band spread over the free space instead of leaving a hole at the bottom */
-.sheet.withcab.nodiag .lists { padding-top: 58px; }
-.sheet.withcab.nodiag .cab { padding-top: 26px; }
 .lists.two { grid-template-columns: 1fr 1fr; }
 .lists h2 { font-size: 14px; color: var(--navy); margin-bottom: 3px; border-bottom: 1.5px solid var(--navy); padding-bottom: 3px; }
 .lists li { font-size: 11px; }
 .hwrow { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: start; }
 .hwrow img { width: 150px; height: auto; display: block; border-radius: 4px; }
 .hwtxt { font-size: 10.5px; color: var(--muted); line-height: 1.4; }
-/* cab photo: a full-width band of the driver's desk (wide screenshot), between the checklists and the side view */
-.cab { padding: 10px 36px 0; }
-.cab img { width: 100%; height: ${D.cab && D.cab.height || 188}px; object-fit: cover; object-position: ${D.cab && D.cab.position || '50% 50%'}; display: block; border-radius: 6px; }
-.sheet.withcab .schem svg { height: ${D.schematicHeight || 596}px; width: auto; max-width: 100%; margin: 0 auto; }
-/* side view: same height on every manual (the Class 333 drawing at full width is 48px), centred, background stripped in-page; diagram.fit = 'clip' keeps the height and cuts the drawing off at the right edge, 'width' fits the whole drawing at a lower height */
+/* masthead page: the desk photo full-bleed behind the title, the dark corner on top of it, title and logos in white with a soft shadow */
+.sheet.hero { display: flex; flex-direction: column; isolation: isolate; }
+.hero .mast { position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 190px; }
+.hero .mast img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.hero .mast .photo { object-fit: cover; object-position: ${D.cab && D.cab.position || '50% 50%'}; }
+.hero .head { flex: none; position: relative; }
+.hero .head h1 { color: #fff; text-shadow: ${TEXT_SHADOW}; }
+.hero .head .sub { color: #e3e7ef; text-shadow: ${TEXT_SHADOW}; }
+.hero .badge.qa { color: #e3e7ef; border-color: #e3e7ef; }
+.hero .logo { filter: grayscale(1) invert(1) brightness(1.3) ${LOGO_SHADOW} !important; }
+/* the schematic is 598 px high where the checklists leave room for it, and smaller where they do not */
+.hero .schem { flex: 0 1 598px; min-height: 0; margin-top: 104px; }
+.hero .schem svg { height: 100%; width: auto; max-width: 100%; margin: 0 auto; }
+.hero .lists { flex: none; padding-top: 18px; }
+/* the train on its rail: a whole locomotive centred, the front of a unit from the left margin off the right page edge */
+.hero .train { flex: 1 0 172px; position: relative; margin: 12px 0 30px; border-bottom: 1.5px solid var(--navy); overflow: hidden; }
+.hero .train img { position: absolute; bottom: 0; width: auto; }
+.hero .train img.whole { left: 50%; transform: translateX(-50%); }
+.hero .train img.front { left: 36px; }
+/* drawing on the older page: same height on every manual (48 px), centred, background stripped in-page; diagram.fit = 'clip' keeps the height and cuts the drawing off at the right edge, 'width' fits the whole drawing at a lower height */
 .diagram { position: absolute; left: 36px; right: 36px; bottom: 30px; text-align: center; }
-${(D.diagram && D.diagram.fit) === 'width' ? '.diagram img { width: 100%; height: auto; display: block; }' : (D.diagram && D.diagram.fit) === 'clip' ? '.diagram { text-align: left; overflow: hidden; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); } .diagram img { height: ' + (D.diagram.height || 48) + 'px; width: auto; max-width: none; display: block; }' : '.diagram img { height: ' + (D.diagram && D.diagram.height || 48) + 'px; width: auto; max-width: 100%; display: inline-block; }'}
+${(drawing && drawing.fit) === 'width' ? '.diagram img { width: 100%; height: auto; display: block; }' : (drawing && drawing.fit) === 'clip' ? '.diagram { text-align: left; overflow: hidden; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); } .diagram img { height: ' + (drawing.height || 48) + 'px; width: auto; max-width: none; display: block; }' : '.diagram img { height: ' + (drawing && drawing.height || 48) + 'px; width: auto; max-width: 100%; display: inline-block; }'}
 .foot { position: absolute; bottom: 0; left: 0; right: 0; padding: 8px 36px; font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
 .foot span:last-child { white-space: nowrap; }
 .sheet { break-after: page; }
@@ -207,22 +271,11 @@ ${(D.diagram && D.diagram.fit) === 'width' ? '.diagram img { width: 100%; height
 .pnotes { margin: 4px 36px 0; background: #fff; border: 1.5px solid var(--navy); border-radius: 8px; padding: 8px 12px; }
 .pnotes h2 { font-size: 14px; color: var(--navy); margin-bottom: 3px; }
 .pnotes li { font-size: 10px; line-height: 1.3; }
-</style></head><body><div class="sheet${D.cab ? ' withcab' : ''}${D.diagram ? '' : ' nodiag'}">
-<div class="head"><div><div class="sub">${badge}${esc(D.eyebrow || '')}</div><h1>${esc(D.title)}</h1></div><div style="display:flex;gap:14px">${logos}</div></div>
-<div class="schem">${schematic()}</div>
-<div class="lists${D.cab ? ' two' : ''}">
-  <div><h2>${esc((D.lists && D.lists.setupTitle) || 'Cab setup')}</h2><ul>${li(D.setup)}</ul></div>
-  <div><h2>${esc((D.lists && D.lists.departTitle) || 'Cleared to depart')}</h2><ul>${li(D.depart)}</ul></div>
-  ${D.cab ? '' : `<div><h2>Controller</h2><div class="hwrow"><img src="${quadrant}" alt="Thrustmaster TCA Quadrant Airbus"><div class="hwtxt">${(D.controllerNotes || ['Thrustmaster TCA Quadrant Airbus Edition.', 'Profile: ' + (D.profileName || ''), 'Game: ' + [D.developer, D.title, D.route].filter(Boolean).join(', ')]).map(esc).join('<br>')}</div></div></div>`}
-</div>
-${D.cab ? `<div class="cab"><img src="${dataUri(D.cab.file)}" alt="${esc(D.title)} driver's desk"></div>` : ''}
-${D.diagram ? `<div class="diagram"><img id="diag" src="${dataUri(D.diagram.file)}" alt="${esc(D.title)} side view"></div>` : ''}
-<div class="foot"><span>${esc(D.diagram && D.diagram.source || '')}</span><span>${esc([D.dlc, D.cab ? 'Profile: ' + (D.profileName || '') : ''].filter(Boolean).join(' · '))}</span><span>${esc(D.credit || '')}</span></div>
-</div>
+</style></head><body>${D.cab ? heroSheet() : plainSheet()}
 ${P ? procedurePage() : ''}
-${D.diagram && D.diagram.clean !== false ? `<script>
+${drawing && drawing.clean !== false ? `<script>
 // strip the flat background around the side view: flood fill from the picture edges, pixels close to the edge colour become transparent
-(function(){var img=document.getElementById('diag');if(!img)return;var tol=${Number(D.diagram.tolerance) || 40};
+(function(){var img=document.getElementById('diag');if(!img)return;var tol=${Number(drawing.tolerance) || 40};
 function go(){try{var W=Math.min(2400,img.naturalWidth||2400),H=Math.round(W*(img.naturalHeight||1)/(img.naturalWidth||1));var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(img,0,0,W,H);
 var d=x.getImageData(0,0,W,H),p=d.data,ref=function(i){return[p[i*4],p[i*4+1],p[i*4+2],p[i*4+3]];};
 var cs=[0,W-1,(H-1)*W,(H-1)*W+W-1].map(ref);if(cs.every(function(k){return k[3]<10;}))return;

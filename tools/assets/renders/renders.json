@@ -1,0 +1,962 @@
+{
+ "tsw-amtrak-acela-dtg-thejag": {
+  "mode": "front",
+  "w": 1519,
+  "h": 332,
+  "render": "trains/Acela Express Amtrak.png"
+ },
+ "tsw-amtrak-acs64-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 304,
+  "render": "singles/RVM_BPE_AMTK_ACS-64_C.png"
+ },
+ "tsw-amtrak-amfleet-cab-car-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 237,
+  "render": "singles/RVM_NYT_AMTK_CabCar_C.png"
+ },
+ "tsw-bnsf-es44c4-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 315,
+  "render": "singles/RVM_CJP_BNSF_ES44C4_C.png"
+ },
+ "tsw-bnsf-gp60m-dtg-thejag": {
+  "mode": "whole",
+  "w": 1270,
+  "h": 332,
+  "render": "singles/RVM_GP60M_BNSF2_C.png"
+ },
+ "tsw-bnsf-sd40-2-dtg-thejag": {
+  "mode": "whole",
+  "w": 1407,
+  "h": 332,
+  "render": "singles/RVM_CJP_BNSF_SD40-2_C.png"
+ },
+ "tsw-bpmmbdzf-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 228,
+  "render": "singles/RVM_SFS_MuNu_Bpmmbdzf_C.png"
+ },
+ "tsw-br-101-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 327,
+  "render": "singles/RVM_NRM_DB_BR101_New_C.png"
+ },
+ "tsw-br-101-expert-tsg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 327,
+  "render": "singles/RVM_CRG_DB_BR101_C.png"
+ },
+ "tsw-br-103-dtg-thejag": {
+  "mode": "whole",
+  "w": 1385,
+  "h": 332,
+  "render": "singles/RVM_LFR_DB_BR103_C.png"
+ },
+ "tsw-br-110-dtg-thejag": {
+  "mode": "whole",
+  "w": 1144,
+  "h": 332,
+  "render": "singles/RVM_BRO_DB_BR110_399_C.png"
+ },
+ "tsw-br-111-dtg-thejag": {
+  "mode": "whole",
+  "w": 1231,
+  "h": 332,
+  "render": "singles/RVM_FTF_DB_BR111_C.png"
+ },
+ "tsw-br-112-dtg-thejag": {
+  "mode": "whole",
+  "w": 1179,
+  "h": 332,
+  "render": "singles/RVM_HBK_DB_BR112_C.png"
+ },
+ "tsw-br-114-dtg-thejag": {
+  "mode": "whole",
+  "w": 1179,
+  "h": 332,
+  "render": "singles/RVM_FTF_DB_BR114_C.png"
+ },
+ "tsw-br-140-1970s-oeg-thejag": {
+  "mode": "whole",
+  "w": 1203,
+  "h": 332,
+  "render": "singles/RVM_ELE_DBB_BR140_C.png"
+ },
+ "tsw-br-140-dtg-thejag": {
+  "mode": "whole",
+  "w": 1224,
+  "h": 332,
+  "render": "singles/RVM_SHB_DB_BR140_8_C.png"
+ },
+ "tsw-br-143-dtg-thejag": {
+  "mode": "whole",
+  "w": 1172,
+  "h": 332,
+  "render": "singles/RVM_DCZ_DB_BR143_C.png"
+ },
+ "tsw-br-145-expert-tsg-thejag": {
+  "mode": "whole",
+  "w": 1405,
+  "h": 332,
+  "render": "singles/RVM_CRG_DB_BR145_C.png"
+ },
+ "tsw-br-146-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 327,
+  "render": "singles/RVM_DLG_DB_BR146-2_C.png"
+ },
+ "tsw-br-147-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 324,
+  "render": "singles/RVM_SHB_DB_BR147-0_C.png"
+ },
+ "tsw-br-155-dtg-thejag": {
+  "mode": "whole",
+  "w": 1374,
+  "h": 332,
+  "render": "singles/RVM_BRO_Press_BR155_C.png"
+ },
+ "tsw-br-182-dtg-thejag": {
+  "mode": "whole",
+  "w": 1441,
+  "h": 332,
+  "render": "singles/RVM_MRCE_BR182_C.png"
+ },
+ "tsw-br-185-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 327,
+  "render": "singles/RVM_DB_BR185-2_C.png"
+ },
+ "tsw-br-187-skyhook-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 330,
+  "render": "singles/RVM_SHG_DB_BR187_C.png"
+ },
+ "tsw-br-193-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 323,
+  "render": "singles/RVM_FTF_DB_Vectron_C.png"
+ },
+ "tsw-br-194-dtg-thejag": {
+  "mode": "whole",
+  "w": 1314,
+  "h": 332,
+  "render": "singles/RVM_DBB_BR194_C.png"
+ },
+ "tsw-br-204-rivet-thejag": {
+  "mode": "whole",
+  "w": 1163,
+  "h": 332,
+  "render": "singles/RVM_DB_BR204_C.png"
+ },
+ "tsw-br-218-tsg-thejag": {
+  "mode": "whole",
+  "w": 1176,
+  "h": 332,
+  "render": "singles/RVM_TSG_DB_BR218_C.png"
+ },
+ "tsw-br-294-dtg-thejag": {
+  "mode": "whole",
+  "w": 1107,
+  "h": 332,
+  "render": "singles/RVM_DLG_DB_BR294_C.png"
+ },
+ "tsw-br-363-dtg-thejag": {
+  "mode": "whole",
+  "w": 808,
+  "h": 332,
+  "render": "singles/RVM_DCZ_DBB_BR363_C.png"
+ },
+ "tsw-br-365-dtg-thejag": {
+  "mode": "whole",
+  "w": 808,
+  "h": 332,
+  "render": "singles/RVM_NID_DBB_BR365_C.png"
+ },
+ "tsw-br-401-dtg-thejag": {
+  "mode": "front",
+  "w": 1519,
+  "h": 332,
+  "render": "trains/BR401 DB (NJP_DB_ICE1_401_0).png"
+ },
+ "tsw-br-403-dtg-thejag": {
+  "mode": "front",
+  "w": 1519,
+  "h": 332,
+  "render": "trains/BR403 (MAG_DB_ICE3_EndCar-0).png"
+ },
+ "tsw-br-406-dtg-thejag": {
+  "mode": "front",
+  "w": 1519,
+  "h": 332,
+  "render": "trains/BR406 DB.png"
+ },
+ "tsw-br-411-dtg-thejag": {
+  "mode": "front",
+  "w": 1519,
+  "h": 332,
+  "render": "trains/BR 411 DB (DLG_DB_BR411_TW_0).png"
+ },
+ "tsw-br-412-dtg-thejag": {
+  "mode": "front",
+  "w": 1522,
+  "h": 332,
+  "render": "trains/BR 412 DB.png"
+ },
+ "tsw-br-422-dtg-thejag": {
+  "mode": "front",
+  "w": 1517,
+  "h": 332,
+  "render": "trains/BR422 DB.png"
+ },
+ "tsw-br-423-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/BR 423 DB (FTF_DB_BR423_Cab_Base).png"
+ },
+ "tsw-br-425-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/BR 425 DBTR (BRO_DB_BR425_Cab_Base).png"
+ },
+ "tsw-br-430-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/BR 430.1 DB.png"
+ },
+ "tsw-br-440-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/BR 440 DB.png"
+ },
+ "tsw-br-442-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/BR 442 Talent 2 DB (DLG_DB_BR442_T1).png"
+ },
+ "tsw-br-612-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/BR612 DB.png"
+ },
+ "tsw-br-628-tsg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/DB BR 628.2.png"
+ },
+ "tsw-br-642-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/BR 642 DB.png"
+ },
+ "tsw-br-766-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 248,
+  "render": "singles/RVM_DCZ_DB_766pbzfa_C.png"
+ },
+ "tsw-br-767-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 248,
+  "render": "singles/DB_767pbzfa_RVM_C.png"
+ },
+ "tsw-caltrain-bilevel-cab-car-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 274,
+  "render": "singles/RVM_SFJ_CT_BiLevelCoach_CabCar_C.png"
+ },
+ "tsw-caltrain-f40ph-dtg-thejag": {
+  "mode": "whole",
+  "w": 1184,
+  "h": 332,
+  "render": "singles/RVM_SFJ_CT_F40PH-2CAT_C.png"
+ },
+ "tsw-caltrain-gallery-cab-car-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 267,
+  "render": "singles/RVM_SFJ_CT_Nippon_CabCar_C.png"
+ },
+ "tsw-caltrain-mp15dc-dtg-thejag": {
+  "mode": "whole",
+  "w": 1006,
+  "h": 332,
+  "render": "singles/RVM_SFJ_CT_MP15DC_C.png"
+ },
+ "tsw-caltrain-mp36ph-dtg-thejag": {
+  "mode": "whole",
+  "w": 1435,
+  "h": 332,
+  "render": "singles/RVM_SFJ_CT_MP36PH-3C_C.png"
+ },
+ "tsw-cd-750-vector-thejag": {
+  "mode": "whole",
+  "w": 1196,
+  "h": 332,
+  "render": "singles/RVM_LBSP_CD750_Base_C.png"
+ },
+ "tsw-cd-843-vector-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 240,
+  "render": "singles/RVM_LBSP_CD843_N1_C.png"
+ },
+ "tsw-class-08-jt-thejag": {
+  "mode": "whole",
+  "w": 747,
+  "h": 332,
+  "render": "singles/RVM_JT_Class08_C.png"
+ },
+ "tsw-class-09-dtg-thejag": {
+  "mode": "whole",
+  "w": 801,
+  "h": 332,
+  "render": "singles/RVM_WSR_Class09_C.png"
+ },
+ "tsw-class-101-jt-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 101 BLG.png"
+ },
+ "tsw-class-142-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 142 (PBO_Class142_DMSL_LTA10_Voith).png"
+ },
+ "tsw-class-150-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 150-2 GWR.png"
+ },
+ "tsw-class-153-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 153 (TFW_Class153_ATW1).png"
+ },
+ "tsw-class-158-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 158 (Class158_SR_DMS_A).png"
+ },
+ "tsw-class-165-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 165 GWR.png"
+ },
+ "tsw-class-166-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 166 FGB.png"
+ },
+ "tsw-class-170-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 170 (WMT_Class170-5_DMCL).png"
+ },
+ "tsw-class-171-rivet-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 171 SN.png"
+ },
+ "tsw-class-20-jt-thejag": {
+  "mode": "whole",
+  "w": 1210,
+  "h": 332,
+  "render": "singles/RVM_JT_BR_Class20_Disc_C.png"
+ },
+ "tsw-class-220-rivet-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Voyager Class 220 XC.png"
+ },
+ "tsw-class-31-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 324,
+  "render": "singles/RVM_DSN_BR_Class31-1fX_C.png"
+ },
+ "tsw-class-313-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 313-2 SN.png"
+ },
+ "tsw-class-314-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 314 ScR.png"
+ },
+ "tsw-class-323-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 323 (BCC_WRM_Class323_DMS_A).png"
+ },
+ "tsw-class-33-dtg-thejag": {
+  "mode": "whole",
+  "w": 1323,
+  "h": 332,
+  "render": "singles/RVM_WSR_Class33_C.png"
+ },
+ "tsw-class-331-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 331 NT.png"
+ },
+ "tsw-class-333-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 333 NT.png"
+ },
+ "tsw-class-350-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 350-1.png"
+ },
+ "tsw-class-37-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 305,
+  "render": "singles/RVM_DSN_RF_Class37-5aX_C.png"
+ },
+ "tsw-class-375-firefly-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 375-3 SEB.png"
+ },
+ "tsw-class-377-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 377-3 SN.png"
+ },
+ "tsw-class-378-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 378 TFL.png"
+ },
+ "tsw-class-380-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 380 ScR.png"
+ },
+ "tsw-class-385-rivet-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 385 SCR (Class385_DMCL1).png"
+ },
+ "tsw-class-387-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 387-2 GX.png"
+ },
+ "tsw-class-390-dtg-thejag": {
+  "mode": "front",
+  "w": 1520,
+  "h": 332,
+  "render": "trains/Class 390 AWC.png"
+ },
+ "tsw-class-395-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 395 SEB.png"
+ },
+ "tsw-class-40-athena-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 272,
+  "render": "singles/RVM_LE_BR_Class40-aX1_C.png"
+ },
+ "tsw-class-43-hst-dtg-thejag": {
+  "mode": "front",
+  "w": 1520,
+  "h": 332,
+  "render": "trains/Class 43 GWR (EMT_Class43).png"
+ },
+ "tsw-class-45-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 276,
+  "render": "singles/RVM_LMC_Class45-1aX_C.png"
+ },
+ "tsw-class-465-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 465-9 SEW.png"
+ },
+ "tsw-class-47-athena-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 289,
+  "render": "singles/RVM_LE_BR_Class47-4_C.png"
+ },
+ "tsw-class-483-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Isle Of Wight Class 483.png"
+ },
+ "tsw-class-484-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 484 (Class484_B).png"
+ },
+ "tsw-class-52-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 267,
+  "render": "singles/RVM_WSR_Class52_C.png"
+ },
+ "tsw-class-66-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 273,
+  "render": "singles/RVM_AWL_DB_Class66__C.png"
+ },
+ "tsw-class-70-aabs-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 269,
+  "render": "singles/CL70_FL_RVM_C.png"
+ },
+ "tsw-class-700-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 700-0 TL.png"
+ },
+ "tsw-class-710-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Class 710 TFL.png"
+ },
+ "tsw-class-801-dtg-thejag": {
+  "mode": "front",
+  "w": 1520,
+  "h": 332,
+  "render": "trains/Class 801 LNER (AWL_LNER_Class801_01_A_DPTS).png"
+ },
+ "tsw-class-802-rivet-thejag": {
+  "mode": "front",
+  "w": 1520,
+  "h": 332,
+  "render": "trains/Class 802 (RIV_GBR_Class802_01_A_DPTS).png"
+ },
+ "tsw-class-805-aabs-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/'Evero' Class 805.png"
+ },
+ "tsw-class-807-aabs-thejag": {
+  "mode": "front",
+  "w": 1520,
+  "h": 332,
+  "render": "trains/'Evero' Class 807.png"
+ },
+ "tsw-class-86-jt-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 326,
+  "render": "singles/RVM_JT_BR_Class86-2_IC2_C.png"
+ },
+ "tsw-class-87-jt-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 320,
+  "render": "singles/RVM_JT_BR_Class87_IC_C.png"
+ },
+ "tsw-class-90-ats-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 314,
+  "render": "singles/RVM_ATS_Class90_DB_Red_C.png"
+ },
+ "tsw-clinchfield-f7-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/F7.png"
+ },
+ "tsw-clinchfield-sd40-dtg-thejag": {
+  "mode": "whole",
+  "w": 1404,
+  "h": 332,
+  "render": "singles/RVM_CRR_SD40_C.png"
+ },
+ "tsw-cn-gp38-2-dtg-thejag": {
+  "mode": "whole",
+  "w": 1270,
+  "h": 332,
+  "render": "singles/RVM_TOR_CN_GP38-2_C.png"
+ },
+ "tsw-cn-gp9rm-dtg-thejag": {
+  "mode": "whole",
+  "w": 1236,
+  "h": 332,
+  "render": "singles/RVM_TOR_CN_GP9RM_C.png"
+ },
+ "tsw-csx-ac4400cw-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 310,
+  "render": "singles/RVM_AC4400CW_YN2_C.png"
+ },
+ "tsw-csx-c40-8w-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 326,
+  "render": "singles/RVM_SPG_CSX_C40-8W_C.png"
+ },
+ "tsw-csx-gp38-2-dtg-thejag": {
+  "mode": "whole",
+  "w": 1270,
+  "h": 332,
+  "render": "singles/RVM_GP38-2_YN2_C.png"
+ },
+ "tsw-csx-sd40-2-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 328,
+  "render": "singles/RVM_SD40-2_YN2_C.png"
+ },
+ "tsw-diesel-dtg-thejag": {
+  "mode": "whole",
+  "w": 714,
+  "h": 332,
+  "render": "singles/RVM_ART_Diesel_C.png"
+ },
+ "tsw-es64u2-dtg-thejag": {
+  "mode": "whole",
+  "w": 1441,
+  "h": 332,
+  "render": "singles/RVM_KWG_Dispolok_BR182_C.png"
+ },
+ "tsw-flying-scotsman-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 273,
+  "render": "trains/Flying Scotsman.png"
+ },
+ "tsw-g6-tsg-thejag": {
+  "mode": "whole",
+  "w": 862,
+  "h": 332,
+  "render": "singles/RVM_TSG_Vossloh_G6_C.png"
+ },
+ "tsw-kiha40-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 276,
+  "render": "singles/RVM_UWS_Kiha40-500_Base_C.png"
+ },
+ "tsw-lirr-m3-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/M3 LIRR.png"
+ },
+ "tsw-lirr-m7-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/M7 LIRR (LIRR_M7-A).png"
+ },
+ "tsw-lirr-m9-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/M9 LIRR.png"
+ },
+ "tsw-lms-4f-dtg-thejag": {
+  "mode": "whole",
+  "w": 1320,
+  "h": 332,
+  "render": "trains/LMS Fowler 4F.png"
+ },
+ "tsw-lms-8f-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 308,
+  "render": "trains/LMS Stanier 8F.png"
+ },
+ "tsw-lms-jubilee-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 295,
+  "render": "trains/LMS Jubilee (PFT_LMS_Jubilee_Engine).png"
+ },
+ "tsw-lu-1938-rivet-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/1938 Tube Stock LT.png"
+ },
+ "tsw-lu-1972-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/1972 MkII Tube Stock LU (BKR_LUL_72Stock_DM_Mk2_32).png"
+ },
+ "tsw-mbta-bilevel-cab-car-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 268,
+  "render": "singles/RVM_BOW_MBTA_DoubleDeckCars_CabCar_C.png"
+ },
+ "tsw-mbta-cab-car-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 236,
+  "render": "singles/RVM_BOW_MBTA_SingleDeck_CabCar_C.png"
+ },
+ "tsw-mbta-f40ph-dtg-thejag": {
+  "mode": "whole",
+  "w": 1353,
+  "h": 332,
+  "render": "singles/RVM_BPE_MBTA_F40PH-3C_C.png"
+ },
+ "tsw-mbta-hsp46-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 309,
+  "render": "singles/RVM_BOW_MBTA_HSP46_C.png"
+ },
+ "tsw-metro-north-m3a-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/M3A MTA.png"
+ },
+ "tsw-metro-north-m7a-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/M7A MTA.png"
+ },
+ "tsw-metro-north-m8-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/MNR M8.png"
+ },
+ "tsw-metrolink-f125-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 310,
+  "render": "singles/RVM_SBD_ML_F125_C.png"
+ },
+ "tsw-metrolink-f59ph-dtg-thejag": {
+  "mode": "whole",
+  "w": 1232,
+  "h": 332,
+  "render": "singles/RVM_SBD_ML_F59PH_C.png"
+ },
+ "tsw-metrolink-mp36ph-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 330,
+  "render": "singles/RVM_SBD_ML_MP36PH-3C_C.png"
+ },
+ "tsw-metrolink-rotem-cab-car-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 275,
+  "render": "singles/RVM_SBD_ML_RotemCars_CabCar_C.png"
+ },
+ "tsw-njt-alp45dp-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 293,
+  "render": "singles/RVM_MRT_NJT_ALP45DP_C.png"
+ },
+ "tsw-njt-alp46-dtg-thejag": {
+  "mode": "whole",
+  "w": 1430,
+  "h": 332,
+  "render": "singles/RVM_MRT_NJT_ALP-46_C.png"
+ },
+ "tsw-njt-arrow3-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 234,
+  "render": "singles/RVM_MRT_NJT_ArrowIII_CabCarBase_C.png"
+ },
+ "tsw-njt-bilevel-cab-car-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 250,
+  "render": "singles/RVM_NYT_NJT_BiLevels_CabCar_C.png"
+ },
+ "tsw-ns-es44ac-skyhook-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 319,
+  "render": "singles/ES44AC_RVM_C.png"
+ },
+ "tsw-ns-gp38-2-dtg-thejag": {
+  "mode": "whole",
+  "w": 1272,
+  "h": 332,
+  "render": "singles/RVM_HSC_NS_GP38-2_C.png"
+ },
+ "tsw-ns-icmm-dtg-thejag": {
+  "mode": "front",
+  "w": 1517,
+  "h": 332,
+  "render": "trains/ICMm3.png"
+ },
+ "tsw-ns-sng-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/SNG3.png"
+ },
+ "tsw-oebb-1020-dtg-thejag": {
+  "mode": "whole",
+  "w": 1314,
+  "h": 332,
+  "render": "singles/RVM_MITT_OBB_1020_Mk2_C.png"
+ },
+ "tsw-oebb-1116-dtg-thejag": {
+  "mode": "whole",
+  "w": 1441,
+  "h": 332,
+  "render": "singles/RVM_SBN_OBB_1116_C.png"
+ },
+ "tsw-oebb-4024-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/\u00d6BB 4024 (SRM_OBB_4024_T1).png"
+ },
+ "tsw-rhb-allegra-rivet-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/Allegra 8-12 RhB.png"
+ },
+ "tsw-rhb-ge44ii-rivet-thejag": {
+  "mode": "whole",
+  "w": 1075,
+  "h": 332,
+  "render": "singles/RVM_GE44_ii_C.png"
+ },
+ "tsw-santafe-c40-8w-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 323,
+  "render": "singles/RVM_CJP_ATSF_C40-8W_C.png"
+ },
+ "tsw-santafe-f7-dtg-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/F7 (CJP_F7_A_Unit).png"
+ },
+ "tsw-santafe-sd40-2-dtg-thejag": {
+  "mode": "whole",
+  "w": 1391,
+  "h": 332,
+  "render": "singles/RVM_CJP_ATSF_SD40-2_C.png"
+ },
+ "tsw-sbb-rabe523-rivet-thejag": {
+  "mode": "front",
+  "w": 1518,
+  "h": 332,
+  "render": "trains/RABe 523.png"
+ },
+ "tsw-tgv-duplex-dtg-thejag": {
+  "mode": "front",
+  "w": 1519,
+  "h": 332,
+  "render": "trains/TGV Duplex 200 CM.png"
+ },
+ "tsw-thomas-dtg-thejag": {
+  "mode": "whole",
+  "w": 685,
+  "h": 332,
+  "render": "singles/RVM_ART_Thomas_C.png"
+ },
+ "tsw-trirail-bl36ph-dtg-thejag": {
+  "mode": "whole",
+  "w": 1422,
+  "h": 332,
+  "render": "singles/RVM_MPB_TR_BL36PH_C.png"
+ },
+ "tsw-trirail-f40ph-3c-dtg-thejag": {
+  "mode": "whole",
+  "w": 1251,
+  "h": 332,
+  "render": "singles/RVM_MPB_TR_F40PH-3C_C.png"
+ },
+ "tsw-trirail-gp49ph-dtg-thejag": {
+  "mode": "whole",
+  "w": 1228,
+  "h": 332,
+  "render": "singles/RVM_MPB_TR_GP49PH_C.png"
+ },
+ "tsw-trirail-rotem-cab-car-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 275,
+  "render": "singles/RVM_MPB_TR_RotemCars_CabCar_C.png"
+ },
+ "tsw-up-sd40-2-dtg-thejag": {
+  "mode": "whole",
+  "w": 1427,
+  "h": 332,
+  "render": "singles/RVM_SMH_UP_SD40-2_C.png"
+ },
+ "tsw-up-sd70ace-dtg-thejag": {
+  "mode": "whole",
+  "w": 1444,
+  "h": 307,
+  "render": "singles/RVM_SMH_UP_SD70ACe_C.png"
+ }
+}
